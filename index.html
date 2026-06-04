@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <title>PROVAL | 유체의 흐름을 지배하는 가장 힙한 방법 🎛️</title>
+  <meta name="description" content="KOREA VALVE MANUFACTURER SINCE 1983 - 산업용 제어 밸브의 한계를 넘는 프로발의 힙하고 재미있는 인터랙티브 랜딩페이지입니다. 직접 밸브를 돌려 흐름을 제어해 보세요!">
+  
+  <meta property="og:title" content="PROVAL | 유체의 흐름을 지배하는 가장 힙한 방법 🎛️">
+  <meta property="og:description" content="1983년부터 이어온 제어 밸브 명가 프로발! 마우스 드래그로 직접 밸브를 돌리고, 나의 밸브 성향 MBTI 퀴즈까지 즐기는 캐주얼 회사 소개서.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;600;800&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Navigation Bar -->
+  <header id="main-header">
+    <div class="logo">
+      <span class="logo-text">PROVAL</span>
+      <span class="logo-sub">SINCE 1983</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#hero-section">HOME</a>
+      <a href="#simulator-section">INTERACTIVE</a>
+      <a href="#product-section">PRODUCTS</a>
+      <a href="#video-section">VIDEOS</a>
+      <a href="#quiz-section">QUIZ</a>
+    </nav>
+    <div class="header-actions">
+      <button id="tutorial-btn" class="icon-btn" title="사용 방법">💡 사용법</button>
+      <button id="theme-toggle-btn" class="icon-btn" title="테마 전환">🌓 MODE</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero-section" class="section">
+    <div class="hero-container">
+      <h1 class="hero-title animate-pop">흐름을 완벽히<br><span class="highlight">지배하는 방법</span></h1>
+      <p class="hero-desc animate-fade">프로발(PROVAL)은 1983년부터 석유화학, 발전소, 철강 산업 등 전 세계의 거대한 흐름을 제어해 온 산업용 밸브 전문 제조업체입니다. 다소 어렵고 딱딱했던 밸브 이야기를 쉽고 잼있게 풀어봅니다.</p>
+      <div class="hero-actions">
+        <a href="#simulator-section" class="cta-button">밸브 돌려보기 🎛️</a>
+        <a href="#quiz-section" class="cta-button secondary">나의 밸브 성향 찾기 🧠</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valve Interactive Simulator Section -->
+  <section id="simulator-section" class="section">
+    <div class="section-header text-center">
+      <span class="badge">MISSION 01</span>
+      <h2>직접 유량을 조절해 보세요!</h2>
+      <p class="section-subtitle">배관의 레버(Knob)를 마우스로 드래그하여 돌리거나 아래 슬라이더를 조작해 보세요. 유속과 압력 지수가 실시간으로 변화합니다.</p>
+    </div>
+
+    <div class="simulator-container">
+      <!-- Left: Indicator Board -->
+      <div class="stat-card board">
+        <h3>SYSTEM MONITOR</h3>
+        <div class="stat-row">
+          <span class="stat-label">밸브 개방도 (Gate Level)</span>
+          <span id="stat-gate-level" class="stat-value text-green">20%</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">유량 속도 (Flow Velocity)</span>
+          <span id="stat-flow-speed" class="stat-value text-blue">1.5 m/s</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">내부 압력 (System Pressure)</span>
+          <span id="stat-pressure" class="stat-value text-green">35 PSI</span>
+        </div>
+        <div class="progress-bar-container">
+          <div id="pressure-progress" class="progress-bar" style="width: 35%"></div>
+        </div>
+        <div id="alert-message" class="alert-box hide">
+          ⚠️ <strong>OVERLOAD WARNING!</strong> 배관 압력이 한계치에 임박했습니다. 안전 밸브 작동을 준비하십시오!
+        </div>
+      </div>
+
+      <!-- Center: Interactive Valve Grid -->
+      <div class="interactive-grid">
+        <!-- Canvas Fluid Pipe -->
+        <div class="pipe-canvas-wrapper">
+          <canvas id="pipe-canvas"></canvas>
+          
+          <!-- Interactive Knob over the pipe -->
+          <div class="knob-wrapper">
+            <div id="valve-knob" class="valve-knob">
+              <div class="knob-pointer"></div>
+              <div class="knob-cap">PROVAL</div>
+            </div>
+            <span class="knob-label">DRAG ME! 🔄</span>
+          </div>
+        </div>
+
+        <div class="manual-slider-control">
+          <label for="valve-slider">정밀 조작 슬라이더</label>
+          <input type="range" id="valve-slider" min="0" max="100" value="20" class="custom-slider">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Product Section -->
+  <section id="product-section" class="section">
+    <div class="section-header text-center">
+      <span class="badge">PRODUCT LINEUP</span>
+      <h2>프로발의 철통 파수꾼들</h2>
+      <p class="section-subtitle">어떤 악조건의 흐름도 완벽히 막아내는 프로발의 5대 주력 제품군을 소개합니다. 카드를 올려서 상세 스펙을 회전시켜 보세요.</p>
+    </div>
+
+    <!-- Bento Grid Container -->
+    <div class="bento-grid">
+      <!-- Card 1: Globe Valve (Big) -->
+      <div class="bento-card card-big" data-product="globe">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-icon">🎛️</div>
+            <h3>CAGE TYPE GLOBE VALVE</h3>
+            <p class="tag">MAIN CONTROL</p>
+            <p class="card-desc">유체의 흐름을 정밀하게 통제하는 컨트롤 밸브의 끝판왕. 고온·고압의 가혹한 산업 현장에서도 흔들림 없는 완벽한 흐름 조절을 선사합니다.</p>
+          </div>
+          <div class="card-back">
+            <h3>SPECIFICATIONS</h3>
+            <ul>
+              <li><strong>Size Range:</strong> 1/2" ~ 24"</li>
+              <li><strong>Pressure Rating:</strong> Class 150 ~ 2500</li>
+              <li><strong>Temp Range:</strong> -196°C to 566°C</li>
+              <li><strong>Features:</strong> 진동 및 소음 감소 설계 (Anti-cavitation & Noise Control)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: 3-Way Globe (Small) -->
+      <div class="bento-card card-small" data-product="threeway">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-icon">🔀</div>
+            <h3>3-WAY GLOBE VALVE</h3>
+            <p class="tag">DIVERTING & MIXING</p>
+            <p class="card-desc">두 개의 흐름을 하나로 합치거나(Mixing), 하나의 흐름을 두 개로 쪼개는(Diverting) 유체 교통정리의 마술사.</p>
+          </div>
+          <div class="card-back">
+            <h3>SPECIFICATIONS</h3>
+            <ul>
+              <li><strong>Size Range:</strong> 1" ~ 12"</li>
+              <li><strong>Function:</strong> Mixing / Diverting</li>
+              <li><strong>Actuator:</strong> Diaphragm / Cylinder</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Eccentric Ball Valve (Small) -->
+      <div class="bento-card card-small" data-product="eccentric">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-icon">🌕</div>
+            <h3>ECCENTRIC BALL VALVE</h3>
+            <p class="tag">SEVERE SERVICE</p>
+            <p class="card-desc">슬러리나 찌꺼기가 많은 끈적한 유체도 끄떡없이 통과시키는 강력한 회전식 세그먼트 밸브.</p>
+          </div>
+          <div class="card-back">
+            <h3>SPECIFICATIONS</h3>
+            <ul>
+              <li><strong>Size Range:</strong> 1" ~ 12"</li>
+              <li><strong>Trim Type:</strong> Segment Ball</li>
+              <li><strong>Tight Shutoff:</strong> Class VI 인증</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: High Performance Butterfly (Medium) -->
+      <div class="bento-card card-medium" data-product="butterfly">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-icon">🦋</div>
+            <h3>HIGH PERFORMANCE BUTTERFLY</h3>
+            <p class="tag">LIGHTWEIGHT & DURABLE</p>
+            <p class="card-desc">콤팩트한 두께로 대용량 유체를 거침없이 제어합니다. 디스크가 회전하며 이중 오프셋 구조로 누설 걱정 없이 꽉 잠급니다.</p>
+          </div>
+          <div class="card-back">
+            <h3>SPECIFICATIONS</h3>
+            <ul>
+              <li><strong>Size Range:</strong> 2" ~ 48"</li>
+              <li><strong>Body Style:</strong> Wafer, Lug, Flanged</li>
+              <li><strong>Design:</strong> Double / Triple Offset</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Actuator (Medium) -->
+      <div class="bento-card card-medium" data-product="actuator">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-icon">⚙️</div>
+            <h3>PNEUMATIC ACTUATOR</h3>
+            <p class="tag">POWER ENGINE</p>
+            <p class="card-desc">밸브의 팔과 다리가 되어 신속하게 구동시키는 공압식 엔진. 미세 공기압의 변화를 강력한 물리적 힘으로 치환합니다.</p>
+          </div>
+          <div class="card-back">
+            <h3>SPECIFICATIONS</h3>
+            <ul>
+              <li><strong>Type:</strong> Linear Diaphragm / Rotary Cylinder</li>
+              <li><strong>Action:</strong> Double / Spring Return</li>
+              <li><strong>Accessory:</strong> Smart Positioner, Limit Switch</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YouTube Media Gallery Section -->
+  <section id="video-section" class="section">
+    <div class="section-header text-center">
+      <span class="badge">VIDEO GALLERY</span>
+      <h2>프로발 기술 현장 엿보기 📺</h2>
+      <p class="section-subtitle">1983년부터 축적된 프로발의 독보적인 제어 밸브 유지보수 및 조립/분해 기술을 생생한 영상으로 확인해 보세요.</p>
+    </div>
+
+    <div class="video-grid">
+      <!-- Video 1: Globe Valve -->
+      <div class="video-card card-blur">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/G6VBrbyaFEQ" title="(프로발_유지보수) Globe Valve 조립과 분해" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <h4>(프로발_유지보수) Globe Valve 조립과 분해</h4>
+          <p>현장에서 점검 및 정비가 용이하도록 설계된 프로발 글로브 밸브의 디테일한 조립과 분해 매뉴얼 영상입니다.</p>
+        </div>
+      </div>
+
+      <!-- Video 2: Butterfly Valve -->
+      <div class="video-card card-blur">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/u1CBVS2cEvM" title="(프로발_유지보수) Butterfly Valve 조립과 분해" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <h4>(프로발_유지보수) Butterfly Valve 조립과 분해</h4>
+          <p>우수한 기밀성을 자랑하는 프로발 이중 오프셋 버터플라이 밸브의 정확한 분해 및 조립 절차를 가이드합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MBTI style Valve Quiz Section -->
+  <section id="quiz-section" class="section">
+    <div class="section-header text-center">
+      <span class="badge">GAME PLAY</span>
+      <h2>재미로 보는 나의 밸브 성향 테스트</h2>
+      <p class="section-subtitle">일상생활 속 나의 선택을 통해, 나는 산업현장에서 어떤 성향의 프로발 밸브에 어울리는지 매칭해 보세요!</p>
+    </div>
+
+    <div class="quiz-box card-blur">
+      <div id="quiz-intro">
+        <h3>나는 어떤 밸브 캐릭터일까?</h3>
+        <p>간단한 3가지 질문을 통해 나의 의사결정 스타일과 성향에 딱 맞는 밸브를 매칭해 드립니다.</p>
+        <button id="start-quiz-btn" class="cta-button">테스트 시작하기 🚀</button>
+      </div>
+
+      <div id="quiz-play" class="hide">
+        <div class="quiz-progress">
+          <div id="quiz-progress-bar" class="quiz-progress-fill" style="width: 33%"></div>
+        </div>
+        <h4 id="quiz-question">질문이 나오는 곳입니다.</h4>
+        <div class="quiz-options">
+          <button class="option-btn" data-val="A">옵션 A입니다.</button>
+          <button class="option-btn" data-val="B">옵션 B입니다.</button>
+        </div>
+      </div>
+
+      <div id="quiz-result" class="hide">
+        <h3>당신의 밸브 성향 결과!</h3>
+        <div id="result-emoji" class="result-emoji">🎛️</div>
+        <h4 id="result-title">철통방어형 글로브 밸브</h4>
+        <p id="result-desc">당신은 어떤 위기 상황에서도 신속하고 정확하게 차단하고 통제하는 능력을 가진 멋진 분이군요!</p>
+        <div class="result-actions">
+          <button id="restart-quiz-btn" class="cta-button secondary">다시 하기 🔄</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutorial Popup Modal (3 Steps) -->
+  <div id="tutorial-modal" class="modal-overlay hide">
+    <div class="modal-content card-blur">
+      <div class="tutorial-slider">
+        <!-- Step 1 -->
+        <div class="tutorial-slide active" data-step="1">
+          <div class="tutorial-visual">🎛️</div>
+          <h3>안녕하세요! 프로발에 오신 것을 환영해요</h3>
+          <p>이 랜딩페이지는 1983년부터 이어온 유체 제어 명가 프로발의 세계를 재미있고 힙하게 탐험하기 위해 제작되었습니다.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="tutorial-slide" data-step="2">
+          <div class="tutorial-visual">🔄</div>
+          <h3>직접 밸브를 돌려보세요</h3>
+          <p><strong>INTERACTIVE</strong> 섹션에서 배관 중앙에 달린 주황색 둥근 밸브(Knob)를 직접 드래그해서 회전시켜 보세요. 배관의 유체 속도와 압력 판넬 수치가 실시간으로 움직입니다.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="tutorial-slide" data-step="3">
+          <div class="tutorial-visual">🧠</div>
+          <h3>성향 테스트 및 벤토 카드 탐색</h3>
+          <p><strong>PRODUCTS</strong>의 벤토 그리드 카드는 올리면 상세 사양으로 회전합니다. 마지막으로 나에게 맞는 <strong>VALVE QUIZ</strong> 성향 테스트도 잊지 마세요!</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="skip-tutorial-btn" class="text-btn">SKIP</button>
+        <div class="tutorial-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <button id="next-tutorial-btn" class="cta-button small">다음 단계</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logo">
+        <span class="logo-text">PROVAL</span>
+        <span class="logo-sub">KOREA VALVE MANUFACTURER</span>
+      </div>
+      
+      <div class="footer-info">
+        <address>
+          <p>경기도 시흥시 MTV 25로 20번길 38 (38, MTV 25-RO, 20BEON-GIL, SIHEUNG-SI, GYEONGGI-DO, REPUBLIC OF KOREA)</p>
+          <p>TEL : +82-31-499-4900 | FAX : +82-31-499-0836 | E-MAIL : proval@proval.co.kr</p>
+        </address>
+      </div>
+      
+      <div class="footer-dev">
+        <p>Developed by <strong>AI 코디네이터 임정훈 소장 (Demian)</strong></p>
+        <p class="flow-agency"><strong>FLOW: AX디자인연구소</strong></p>
+        <p class="flow-slogan">사람과 일의 흐름을 디자인합니다</p>
+        <p class="flow-link">홈페이지: <a href="https://flowdesign.ai.kr" target="_blank">https://flowdesign.ai.kr</a></p>
+      </div>
+      
+      <div class="footer-copyright">
+        COPYRIGHT &copy; FLOW: AX디자인연구소 ALL RIGHTS RESERVED.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
